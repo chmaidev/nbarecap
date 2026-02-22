@@ -1,7 +1,8 @@
-package ui
+package games
 
 import (
 	"nbarecap/internal/nba"
+	"nbarecap/internal/ui/styles"
 	"time"
 
 	"github.com/charmbracelet/bubbles/list"
@@ -39,7 +40,7 @@ func newGameList() list.Model {
 	l.SetFilteringEnabled(false)
 	l.SetShowHelp(true)
 	l.SetShowTitle(false)
-	l.Styles.PaginationStyle = paginationStyle
+	l.Styles.PaginationStyle = styles.PaginationStyle
 	return l
 }
 
@@ -68,7 +69,7 @@ func gamesListCmd(date *time.Time) tea.Cmd {
 }
 
 func (m appModel) renderGamesView(header string, footer string) string {
-	tableView := listBoxStyle.Render(m.gamesList.View())
+	tableView := styles.TableBoxStyle.Render(m.gamesList.View())
 
 	return lipgloss.Place(
 		m.termWidth,

@@ -1,8 +1,9 @@
-package ui
+package games
 
 import (
 	"fmt"
 	"nbarecap/internal/nba"
+	"nbarecap/internal/ui/styles"
 	"nbarecap/pkg/nba_api/models"
 
 	"github.com/charmbracelet/bubbles/table"
@@ -83,9 +84,9 @@ func newPlayByPlayTable(playByPlay *models.PlayByPlayV3, period int) table.Model
 	)
 
 	t.SetStyles(table.Styles{
-		Header:   gamesListHeaderStyle,
+		Header:   styles.GamesListHeaderStyle,
 		Cell:     lipgloss.Style{}.Italic(true),
-		Selected: selectedItemStyle,
+		Selected: styles.SelectedItemStyle,
 	})
 	return t
 }
@@ -101,7 +102,7 @@ func renderPlayByPlayView(header string, footer string, m appModel) string {
 		)
 	}
 
-	pbpView := listBoxStyle.Render(m.playByPlayTable.View())
+	pbpView := styles.TableBoxStyle.Render(m.playByPlayTable.View())
 
 	return lipgloss.Place(
 		m.termWidth,
@@ -117,12 +118,12 @@ func buildPlayByPlayScoreFooter(m appModel) string {
 	var dots string
 	for i := 0; i < m.maxPeriod; i++ {
 		if m.selectedPeriod == i+1 {
-			dots += dotActiveStyle.Render(dotActiveIcon)
+			dots += styles.DotActiveStyle.Render(styles.DotActiveIcon)
 		} else {
-			dots += dotInactiveStyle.Render(dotInactiveIcon)
+			dots += styles.DotInactiveStyle.Render(styles.DotInactiveIcon)
 		}
 	}
-	manual := manualTextStyle.Render(" • " + playByPlayManual + " • " + goBackManual)
+	manual := styles.ManualTextStyle.Render(" • " + playByPlayManual + " • " + goBackManual)
 	return lipgloss.JoinVertical(lipgloss.Center, dots+"\n\n"+manual)
 }
 

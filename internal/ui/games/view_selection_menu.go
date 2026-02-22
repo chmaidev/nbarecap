@@ -1,6 +1,8 @@
-package ui
+package games
 
 import (
+	"nbarecap/internal/ui/styles"
+
 	"github.com/charmbracelet/bubbles/list"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
@@ -54,7 +56,7 @@ func buildViewSelectionMenu() tea.Cmd {
 }
 
 func renderViewSelectionMenu(m appModel) string {
-	tableView := listBoxStyle.Render(m.optionsList.View())
+	tableView := styles.TableBoxStyle.Render(m.optionsList.View())
 
 	return lipgloss.Place(
 		m.termWidth,

@@ -1,8 +1,9 @@
-package ui
+package games
 
 import (
 	"fmt"
 	"nbarecap/internal/nba"
+	"nbarecap/internal/ui/styles"
 	"nbarecap/pkg/nba_api/models"
 	"strconv"
 	"strings"
@@ -72,7 +73,7 @@ func playerStatsToRow(player *models.PlayerV3, showingPercentages bool) table.Ro
 }
 
 func appendTeamIdRow(rows []table.Row, team models.TeamV3) []table.Row {
-	color := TeamColors[team.TeamTricode]
+	color := styles.TeamColors[team.TeamTricode]
 
 	rows = append(rows, table.Row{"", "", "", "", ""})
 	rows = append(rows, table.Row{
@@ -143,9 +144,9 @@ func newBoxScoreTable(boxScore *models.BoxScoreTraditionalV3, showingAway bool, 
 	)
 
 	t.SetStyles(table.Styles{
-		Header:   gamesListHeaderStyle,
+		Header:   styles.GamesListHeaderStyle,
 		Cell:     lipgloss.Style{}.Italic(true),
-		Selected: selectedItemStyle,
+		Selected: styles.SelectedItemStyle,
 	})
 	return t
 }
@@ -161,7 +162,7 @@ func renderBoxScoreView(header string, footer string, m appModel) string {
 		)
 	}
 
-	boxView := listBoxStyle.Render(m.boxTable.View())
+	boxView := styles.TableBoxStyle.Render(m.boxTable.View())
 
 	return lipgloss.Place(
 		m.termWidth,
@@ -175,10 +176,10 @@ func renderBoxScoreView(header string, footer string, m appModel) string {
 func buildBoxScoreFooter(m appModel) string {
 	var dots string
 	if !m.showingAway {
-		dots = dotInactiveStyle.Render(dotInactiveIcon) + dotActiveStyle.Render(dotActiveIcon)
+		dots = styles.DotInactiveStyle.Render(styles.DotInactiveIcon) + styles.DotActiveStyle.Render(styles.DotActiveIcon)
 	} else {
-		dots = dotActiveStyle.Render(dotActiveIcon) + dotInactiveStyle.Render(dotInactiveIcon)
+		dots = styles.DotActiveStyle.Render(styles.DotActiveIcon) + styles.DotInactiveStyle.Render(styles.DotInactiveIcon)
 	}
-	manuals := manualTextStyle.Render(" • " + boxScoreManual + " • " + statModeManual + " • " + goBackManual)
+	manuals := styles.ManualTextStyle.Render(" • " + boxScoreManual + " • " + statModeManual + " • " + goBackManual)
 	return lipgloss.JoinVertical(lipgloss.Center, dots+"\n\n"+manuals)
 }

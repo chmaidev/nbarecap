@@ -1,7 +1,6 @@
 # 🏀 nbarecap
 
 ![Go](https://img.shields.io/badge/go-%2300ADD8.svg?style=for-the-badge&logo=go&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)]()
 
 A terminal-based NBA companion for checking scores, box scores, and play-by-play action.
 Keep your ball knowledge high without leaving your dev environment!
@@ -15,13 +14,6 @@ Keep your ball knowledge high without leaving your dev environment!
 - 🔌 **Custom NBA Stats API Client**: Includes a custom-authored Go client for the NBA Stats API (pkg/nba_api).
 
 ![nbarecap demo](misc/demo/demo.gif)
-
-
-## 🚀 Installation
-
-```bash
-go install github.com/bobbyskywalker/nbarecap@latest
-```
 
 ## 🛠 Usage
 
@@ -59,6 +51,3 @@ Future plans for `nbarecap`:
 - 🏆 **Leaders**: New `leaders` command.
 - 📈 **Standings**: New `standings` command.
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

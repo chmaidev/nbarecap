@@ -1,6 +1,7 @@
-package ui
+package games
 
 import (
+	"nbarecap/internal/ui/styles"
 	"strconv"
 	"strings"
 
@@ -13,8 +14,8 @@ func buildCommonInfoGameHeader(m appModel) string {
 	homePts := m.choice.homePts
 	awayPts := m.choice.awayPts
 
-	away := createBigTeamBadgeStyle(awayTricode).Render(awayTricode)
-	home := createBigTeamBadgeStyle(homeTricode).Render(homeTricode)
+	away := styles.CreateBigTeamBadgeStyle(awayTricode).Render(awayTricode)
+	home := styles.CreateBigTeamBadgeStyle(homeTricode).Render(homeTricode)
 
 	var scoreText string
 	if awayPts != nil && homePts != nil {
@@ -22,9 +23,9 @@ func buildCommonInfoGameHeader(m appModel) string {
 	} else {
 		scoreText = "-  —  -"
 	}
-	score := boxScoreHeaderScoreStyle.Render(scoreText)
+	score := styles.BoxScoreHeaderScoreStyle.Render(scoreText)
 
-	scoreHeader := boxScoreHeaderRowStyle.Render(
+	scoreHeader := styles.BoxScoreHeaderRowStyle.Render(
 		lipgloss.JoinHorizontal(lipgloss.Center, away, "  ", score, "  ", home),
 	)
 
@@ -33,8 +34,8 @@ func buildCommonInfoGameHeader(m appModel) string {
 		statusText = "FINAL"
 	}
 
-	statusHeader := boxScoreHeaderStatusPillStyle.Render(strings.ToUpper(statusText))
+	statusHeader := styles.BoxScoreHeaderStatusPillStyle.Render(strings.ToUpper(statusText))
 
-	dateHeader := boxScoreHeaderDateStyle.Render(m.date.Format(dateFormat))
+	dateHeader := styles.BoxScoreHeaderDateStyle.Render(m.date.Format(dateFormat))
 	return lipgloss.JoinVertical(lipgloss.Center, scoreHeader, statusHeader, dateHeader)
 }

@@ -1,8 +1,9 @@
-package ui
+package games
 
 import (
 	"fmt"
 	"log"
+	"nbarecap/internal/ui/styles"
 	"nbarecap/pkg/nba_api/models"
 	"time"
 
@@ -108,8 +109,8 @@ func (m appModel) View() string {
 
 	switch m.state {
 	case games:
-		header = gamesListHeaderStyle.Render(fmt.Sprintf(gamesListHeaderMsgFormat, m.date.Format(dateFormat)))
-		footer = gamesListFooterStyle.Render(fmt.Sprintf(gamesListFooterMsgFormat, m.numGames))
+		header = styles.GamesListHeaderStyle.Render(fmt.Sprintf(gamesListHeaderMsgFormat, m.date.Format(dateFormat)))
+		footer = styles.GamesListFooterStyle.Render(fmt.Sprintf(gamesListFooterMsgFormat, m.numGames))
 		return m.renderGamesView(header, footer)
 	case viewSelection:
 		return renderViewSelectionMenu(m)

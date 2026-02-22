@@ -1,8 +1,9 @@
-package ui
+package games
 
 import (
 	"fmt"
 	"io"
+	"nbarecap/internal/ui/styles"
 	"strings"
 
 	"github.com/charmbracelet/bubbles/list"
@@ -36,8 +37,8 @@ func (d gameItemDelegate) Render(w io.Writer, m list.Model, index int, listItem 
 	selected := index == m.Index()
 
 	/* badge render */
-	awayBadge := createTeamBadgeStyle(game.awayAbbr).Render(game.awayAbbr)
-	homeBadge := createTeamBadgeStyle(game.homeAbbr).Render(game.homeAbbr)
+	awayBadge := styles.CreateTeamBadgeStyle(game.awayAbbr).Render(game.awayAbbr)
+	homeBadge := styles.CreateTeamBadgeStyle(game.homeAbbr).Render(game.homeAbbr)
 
 	/* score render */
 	var scoreStr string
@@ -46,7 +47,7 @@ func (d gameItemDelegate) Render(w io.Writer, m list.Model, index int, listItem 
 	} else {
 		scoreStr = emptyScoreStr
 	}
-	score := lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color(coolGray)).Render(scoreStr)
+	score := lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color(styles.CoolGray)).Render(scoreStr)
 
 	teamsAndScoreLine := lipgloss.JoinHorizontal(lipgloss.Center, awayBadge, " ", score, " ", homeBadge)
 
@@ -55,19 +56,19 @@ func (d gameItemDelegate) Render(w io.Writer, m list.Model, index int, listItem 
 	var statusStyle lipgloss.Style
 	switch {
 	case strings.Contains(strings.ToLower(statusText), gameEndedStatus):
-		statusStyle = gameEndedStatusStyle
+		statusStyle = styles.GameEndedStatusStyle
 	case strings.Contains(statusText, quarterIdAlias) || strings.Contains(strings.ToLower(statusText), halftimeStatus):
-		statusStyle = gameInProgressStatusStyle
+		statusStyle = styles.GameInProgressStatusStyle
 	default:
-		statusStyle = lipgloss.NewStyle().Foreground(lipgloss.Color(coolGray))
+		statusStyle = lipgloss.NewStyle().Foreground(lipgloss.Color(styles.CoolGray))
 	}
 	status := statusStyle.Render(statusText)
 
 	/* status and arena line render */
-	separator := statusAndArenaSeparatorStyle
+	separator := styles.StatusAndArenaSeparatorStyle
 	statusAndArenaLine := status
 	if arena := strings.TrimSpace(game.arena); arena != "" {
-		arenaStyled := arenaStyle.Render(arenaEmoji + arena)
+		arenaStyled := styles.ArenaStyle.Render(arenaEmoji + arena)
 		statusAndArenaLine = status + separator + arenaStyled
 	}
 
@@ -80,12 +81,12 @@ func (d gameItemDelegate) Render(w io.Writer, m list.Model, index int, listItem 
 		statusAndArenaLineStyle.Render(statusAndArenaLine),
 	)
 
-	itemStyle := cardStyle
+	itemStyle := styles.CardStyle
 
 	if selected {
 		itemStyle = itemStyle.
 			Border(lipgloss.Border{Left: "┃"}, false, false, false, true).
-			BorderForeground(lipgloss.Color(goldenYellow)).
+			BorderForeground(lipgloss.Color(styles.GoldenYellow)).
 			Background(lipgloss.Color("#1F1F1F"))
 	}
 
